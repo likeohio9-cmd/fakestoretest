@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+
+      font-family: Arial;
+      color: white;
+
+      background: linear-gradient(to bottom, #2273ff, #0740db);
+
+      overflow-x: hidden;
+    }
+
+   
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 12px 20px;
+
+      background: linear-gradient(to bottom, #fff6b0, #f2c94c);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+
+      color: black;
+      font-weight: bold;
+
+      transition: 0.3s ease;
+    }
+
+    .topbar.shift {
+      transform: translateX(260px);
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+   
+    .menu {
+      position: fixed;
+      top: 0;
+      left: -260px;
+
+      width: 220px;
+      height: 100vh;
+
+      background: rgba(0,0,0,0.9);
+      padding: 20px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      transition: 0.3s ease;
+      z-index: 2000;
+    }
+
+    .menu.open {
+      left: 0;
+    }
+
+    
+    .texture {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+
+      background-image: url("https://store.supercell.com/images/brawlstars/special-offers-bg.png");
+      background-repeat: repeat;
+
+      opacity: 0.2;
+      pointer-events: none;
+
+      animation: moveTexture 60s linear infinite;
+    }
+
+    @keyframes moveTexture {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      padding-top: 100px;
+
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      width: 320px;
+      margin-bottom: 20px;
+    }
+
+   
+    .featured {
+      display: flex;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .big-card {
+      width: 360px;
+      height: 220px;
+
+      background: rgba(255, 215, 0, 0.15);
+      border: 2px solid gold;
+      border-radius: 16px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      padding: 15px;
+
+      transition: 0.2s;
+       position: relative;
+  overflow: hidden;
+    }
+    .pass-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  z-index: 0;
+}
+
+.pass-text {
+  position: relative;
+  z-index: 1;
+
+  padding: 15px;
+  font-weight: bold;
+}
+    .big-card:hover {
+      transform: scale(1.03);
+    }
+
+   
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+
+      margin-top: 50px;
+      width: 745px;
+    }
+
+    .card {
+      width: 160px;
+      height: 120px;
+
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+
+      display: flex;
+      align-items: flex-end;
+
+      padding: 10px;
+
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      border-color: cyan;
+    }
+
+  
+    .currency {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+    }
+
+   
+    .footer {
+      text-align: center;
+      padding: 20px;
+
+      background: linear-gradient(to top, #8b4a1e, #f2a65a);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+      border-top: 1px solid rgba(255,255,255,0.2);
+
+      position: relative;
+      z-index: 1;
+    }
+.big-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  z-index: 1;
+}
+.pass-text {
+  position: relative;
+  z-index: 2;
+}
+.item-img {
+  width: 100%;
+  height: 65px;
+
+  object-fit: cover;
+  border-radius: 8px;
+
+  margin-bottom: 6px;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.6);
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.modal-box {
+  width: 300px;
+  background: #1c1c2c;
+  padding: 20px;
+
+  border-radius: 12px;
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.modal button {
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.modal button:first-child {
+  background: gold;
+  color: black;
+}
+
+.modal button:last-child {
+  background: gray;
+  color: white;
+}
+  </style>
+</head>
+
+<body>
+
+  
+  <div class="topbar">
+    <div class="left">
+      <div>NIGGA ROBUX STORE</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+
+ 
+  <div class="menu" id="menu">
+    <h2>Account</h2>
+    <p> niggerPlayer123</p>
+    <p> Balance: 0₮</p>
+    <p> More games</p>
+    <p> Logout</p>
+  </div>
+
+  <div class="texture"></div>
+
+  <div class="content">
+
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b2/Brawl_Stars_logo_2025.svg/1280px-Brawl_Stars_logo_2025.svg.png">
+
+    <div class="featured">
+      <div class="big-card" onclick="openModal('BRAWL PASS PLUS', '37000₮')">
+  <img class="pass-img" src="https://game-assets.store.supercell.com/brawlstars/38263878-b86b-40f5-b869-898bf21be11f.png">
+  <div class="pass-text"> <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/7/7d/Icon-Gem.png"> BRAWL PASS PLUS<br>37000₮</div>
+</div>
+      <div class="big-card" onclick="openModal('BRAWL PASS', '25000₮')">
+  <img class="pass-img" src="https://game-assets.store.supercell.com/brawlstars/034c8b0d-b0c0-47a3-9701-b3a0f10c404e.png">
+  <div class="pass-text"> <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/7/7d/Icon-Gem.png"> BRAWL PASS<br>25000₮</div>
+</div>
+    </div>
+
+    <div class="shop">
+
+     
+      <div class="card" onclick="openModal('80 Gems', '7500₮')">
+  <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/f67d5aed-297d-496c-bbfd-3d10a9087c45.png">
+
+  <div class="currency">
+    <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/7/7d/Icon-Gem.png">
+    80 Gems<br>7500₮
+  </div>
+</div>
+
+      <div class="card" onclick="openModal('1000 Power Points', '2400₮')">
+        <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/8f57bf4e-e32b-4ae1-8846-0fc709226a6d.png">
+        <div class="currency">
+          <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/f/ff/Icon-Power_Point.png">
+          1000 pp<br>2400₮
+        </div>
+      </div>
+
+      
+      <div class="card" onclick="openModal('1000 Coins', '2400₮')">
+        <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/6c2dedfd-d792-4ae6-809a-0222b2c691e8.png">
+        <div class="currency">
+          <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/1/1a/Icon-Coin.png">
+          1000 Coins<br>2400₮
+        </div>
+      </div>
+
+      
+      <div class="card" onclick="openModal('360 Gems', '30000₮')">
+        <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/92408335-2cd4-4b72-9446-666a3a9d562f.png">
+        <div class="currency">
+          <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/7/7d/Icon-Gem.png">
+          360 Gems<br>30000₮
+        </div>
+      </div>
+
+      <div class="card" onclick="openModal('5000 Power Points', '12000₮')">
+        <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/8f57bf4e-e32b-4ae1-8846-0fc709226a6d.png">
+        <div class="currency">
+          <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/f/ff/Icon-Power_Point.png">
+          5000 pp<br>12000₮
+        </div>
+      </div>
+
+      <div class="card" onclick="openModal('5000 Coins', '12000₮')">
+        <img class="item-img" src="https://game-assets.store.supercell.com/brawlstars/8c8b4fda-9082-4766-be2b-f16525bef813.png">
+        <div class="currency">
+          <img class="icon" src="https://static.wikia.nocookie.net/brawlstars/images/1/1a/Icon-Coin.png">
+          5000 Coins<br>12000₮
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+ 
+  <div class="footer">
+    <h2>Contact</h2>
+    <p>Email: niggarobuxsupport@gmail.com</p>
+    <p>Support: 24/7 Game Help MADE BY 10A ERHES</p>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("open");
+      document.querySelector(".topbar").classList.toggle("shift");
+    }
+    let selectedItem = "";
+
+function openModal(name, price) {
+  selectedItem = name;
+
+  document.getElementById("modal-title").innerText = name;
+  document.getElementById("modal-price").innerText = price;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function buyItem() {
+  alert("Purchased: " + selectedItem);
+  closeModal();
+}
+  </script>
+  <div class="modal" id="modal">
+
+  <div class="modal-box">
+    <h2 id="modal-title">Item</h2>
+    <p id="modal-price">$0.00</p>
+
+    <div class="modal-buttons">
+      <button onclick="buyItem()">Buy</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
